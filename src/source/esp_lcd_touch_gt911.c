@@ -164,7 +164,11 @@ esp_err_t esp_lcd_touch_new_i2c_gt911(const esp_lcd_panel_io_handle_t io, const 
     }
 
     /* Read status and config info */
-    ret = touch_gt911_read_cfg(esp_lcd_touch_gt911);
+    for(int i = 0; i < 3; ++i) {
+        ret = touch_gt911_read_cfg(esp_lcd_touch_gt911);
+        if(ret==ESP_OK) break;
+        vTaskDelay(100);
+    }
     ESP_GOTO_ON_ERROR(ret, err, TAG, "GT911 init failed");
 
     *out_touch = esp_lcd_touch_gt911;
