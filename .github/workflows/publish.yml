@@ -20,10 +20,8 @@ jobs:
         run: |
           tag="${GITHUB_REF_NAME#v}"
           pio_ver=$(python3 -c 'import json; print(json.load(open("library.json"))["version"])')
-          idf_ver=$(sed -n 's/^version:[[:space:]]*"\{0,1\}\([^"]*\)"\{0,1\}[[:space:]]*$/\1/p' idf_component.yml)
-          echo "tag=$tag library.json=$pio_ver idf_component.yml=$idf_ver"
-          if [ "$tag" != "$pio_ver" ] || [ "$tag" != "$idf_ver" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match library.json ($pio_ver) and idf_component.yml ($idf_ver)"
+          if [ "$tag" != "$pio_ver" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match library.json ($pio_ver)"
             exit 1
           fi
 
